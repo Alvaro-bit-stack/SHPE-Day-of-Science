@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pixel Vale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="game-shell">
+      <header class="title-bar">
+        <div class="title-row">
+          <span class="chapter-pill" id="chapterPill">Chapter 1 · The gate</span>
+          <button type="button" class="text-btn" id="btnRestart">Start over</button>
+        </div>
+        <h1 class="logo">Pixel Vale</h1>
+      </header>
+
+      <div class="story-body">
+        <div class="scene-block" id="sceneBlock">
+          <div class="sky"></div>
+          <div class="ground"></div>
+          <div class="village-sign">Village gate</div>
+
+          <div class="actors">
+            <div class="character hero" id="hero" aria-hidden="true">
+              <div class="pixel-frame">
+                <canvas id="heroCanvas" width="80" height="112" aria-hidden="true"></canvas>
+              </div>
+            </div>
+            <div class="character villager" id="villager" aria-hidden="true">
+              <div class="pixel-frame">
+                <canvas id="villagerCanvas" width="80" height="112" aria-hidden="true"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="ball-scene" id="ballScene" hidden>
+            <span class="ball-label">Left hand</span>
+            <div class="hands">
+              <div class="hand left">
+                <span class="ball red" id="ballRed"></span>
+              </div>
+              <div class="hand right">
+                <span class="ball green" id="ballGreen"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="narrative card" id="narrativeCard">
+          <p class="speaker" id="speakerName">Story</p>
+          <p class="line" id="dialogueText"></p>
+          <p class="win-line" id="winLine" hidden></p>
+          <div class="story-foot">
+            <button type="button" class="btn-continue" id="btnContinue" hidden>Continue</button>
+          </div>
+        </section>
+
+        <section class="work-panel" id="workPanel" aria-hidden="true">
+          <div class="work-inner card">
+            <label class="sr-only" for="codeInput">Python code</label>
+            <textarea id="codeInput" class="code-input" spellcheck="false" autocomplete="off" disabled rows="6"></textarea>
+            <div class="work-row">
+              <button type="button" class="btn-run" id="btnRun" disabled>Run code</button>
+            </div>
+            <p class="error-line" id="errorLine"></p>
+            <div class="output-minimal">
+              <span class="output-label" id="outputLabel">Printed</span>
+              <pre class="output-pre" id="stdoutPre"></pre>
+            </div>
+            <details class="help-drawer" id="helpDrawer">
+              <summary>Need a hint?</summary>
+              <div class="help-inner">
+                <p class="hint-lead" id="hintLead"></p>
+                <ol class="hint-steps" id="hintSteps"></ol>
+                <p class="hint-example-label" id="hintExampleLabel"></p>
+                <pre class="hint-example" id="hintExample"></pre>
+                <button type="button" class="btn-fill" id="btnFillExample">Put example in the editor</button>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
